@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-orange: #FF5C1A;
+  --color-orange-light: #FF8A50;
+  --color-orange-dim: #C03A00;
+  --color-gold: #FFB347;
+  
+  --color-bg: var(--bg);
+  --color-bg1: var(--bg1);
+  --color-bg2: var(--bg2);
+  --color-bg3: var(--bg3);
+  --color-bg4: var(--bg4);
+  --color-text: var(--text);
+  --color-text2: var(--text2);
+  --color-text3: var(--text3);
+  --color-border-custom: var(--border-custom);
+  --color-border-o: var(--border-o);
+  --color-glow: var(--glow);
+}
+
+:root {
+  --bg: #080B12;
+  --bg1: #0D1120;
+  --bg2: #111827;
+  --bg3: #1A2035;
+  --bg4: #1E2740;
+  --text: #F8FAFC;
+  --text2: #CBD5E1;
+  --text3: #7C8DB5;
+  --border-custom: rgba(255,255,255,0.06);
+  --border-o: rgba(255,92,26,0.2);
+  --glow: rgba(255,92,26,0.3);
+}
+
+.light {
+  --bg: #F8FAFC;
+  --bg1: #FFFFFF;
+  --bg2: #F1F5F9;
+  --bg3: #E2E8F0;
+  --bg4: #CBD5E1;
+  --text: #0F172A;
+  --text2: #334155;
+  --text3: #64748B;
+  --border-custom: rgba(0,0,0,0.06);
+  --border-o: rgba(255,92,26,0.15);
+  --glow: rgba(255,92,26,0.1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-text font-sans leading-relaxed overflow-x-hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+}
+
+/* Custom Animations from original project */
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+.animate-ticker {
+  animation: ticker 30s linear infinite;
+}
+
+@keyframes pulse-border {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,92,26,0); }
+  50% { box-shadow: 0 0 0 8px rgba(255,92,26,0.1); }
+}
+
+.animate-pulse-border {
+  animation: pulse-border 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes hb {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.35); }
+}
+
+.animate-heart {
+  animation: hb 1.5s ease-in-out infinite;
+}
+
+@keyframes lsPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+.animate-ls-pulse {
+  animation: lsPulse 1.2s ease-in-out infinite;
+}
+
+/* Custom styles that are hard to do with pure tailwind v4 theme */
+.light .animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.markdown-body {
+  @apply text-text2 leading-relaxed;
+}
+
+.markdown-body h1, .markdown-body h2, .markdown-body h3 {
+  @apply font-display font-bold text-text mt-6 mb-4;
+}
+
+.markdown-body p {
+  @apply mb-4;
+}
+
+.markdown-body ul {
+  @apply list-disc pl-6 mb-4;
+}
